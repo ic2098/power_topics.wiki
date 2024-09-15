@@ -32,9 +32,7 @@ ret != OK here
 
 I've checked all of the pull-ups are correct. If I connect the TMP102 I2C lines directly to the Nucleo's I2C lines I can read the temperature. I just can't using the mux.
 
-
-
-#include <Wire.h>
+`#include <Wire.h>
 
 void setup() {
   Serial.begin(115200);
@@ -133,5 +131,5 @@ void scanI2C()
     Serial.println("done\n");
 
   delay(5000);           // wait 5 seconds for next scan
-}
+}`
 
