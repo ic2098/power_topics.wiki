@@ -3,7 +3,6 @@ https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841681/Zynq+UltraScale+M
 
 https://github.com/sparkfunX/Qwiic_Mux_Shield_for_Arduino/blob/master/Firmware/Example1-BasicReadings/Mux_Control.ino
 
-https://www.intel.com/content/www/us/en/docs/programmable/757318/current/example-how-to-obtain-the-voltage-output.html
 
 https://github.com/AILearnerLi/Ultra96-V2-PMIC-Programming-Update-Procedure
 https://github.com/sparkfunX/Qwiic_Mux_Shield_for_Arduino/tree/master/Hardware
