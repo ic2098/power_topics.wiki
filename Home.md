@@ -10,6 +10,10 @@ https://github.com/sparkfunX/Qwiic_Mux_Shield_for_Arduino/tree/master/Hardware
 
 ![image](https://github.com/user-attachments/assets/49f85907-d759-48f7-b280-ac14a8663a0f)
 
+![image](https://github.com/user-attachments/assets/c8e6aa68-7c30-4cc0-92e9-4dc1525890f8)
+Another calculation: 
+hex2dec('1334')/2^12
+ans = 1.2002 V
 
 I'm using the Nucleo32L031 board connected to a Adafruit TCA9548A 1:8 multiplexer board. I have the board setup properly, Vcc = 3.3, GND, SCA and SCL pins double checked. I have a Sparkfun TMP102 temp sensor board connected to the TCA9548A's port0.
 
