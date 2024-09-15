@@ -2,7 +2,7 @@ Welcome to the power_topics wiki!
 https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841681/Zynq+UltraScale+MPSoC+Power+Advantage+Tool+part+1+-+Introduction+to+the+Power+Advantage+Tool
 
 https://github.com/AILearnerLi/Ultra96-V2-PMIC-Programming-Update-Procedure
-
+https://github.com/sparkfunX/Qwiic_Mux_Shield_for_Arduino/tree/master/Hardware
 
 I'm using the Nucleo32L031 board connected to a Adafruit TCA9548A 1:8 multiplexer board. I have the board setup properly, Vcc = 3.3, GND, SCA and SCL pins double checked. I have a Sparkfun TMP102 temp sensor board connected to the TCA9548A's port0.
 
@@ -31,4 +31,107 @@ ret = HAL_I2C_Master_Receive(&hi2c1, SEN_13314_ADDR, temp_buf, 2, 5000);
 ret != OK here
 
 I've checked all of the pull-ups are correct. If I connect the TMP102 I2C lines directly to the Nucleo's I2C lines I can read the temperature. I just can't using the mux.
+
+
+
+#include <Wire.h>
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();
+}
+
+void loop() {
+
+  // write MUX 0x71 control register to 0 (disable all busses) 
+  Wire.beginTransmission(0x71);
+  Wire.write(0);
+  Wire.endTransmission();
+
+  // run scan on MUX 0x70  
+  for(int i = 0; i < 8; i++) {
+    byte busNumber = 1;
+
+    busNumber = busNumber << i;
+
+    Serial.print(F("MUX 0x70 Bus #"));
+    Serial.print(i);
+    Serial.print(F(" Control register value:"));
+    Serial.println(busNumber);
+
+    // write MUX control register 
+    Wire.beginTransmission(0x70);
+    Wire.write(busNumber);
+    Wire.endTransmission();
+
+    scanI2C();
+  }
+
+  // write MUX 0x70 control register to 0 (disable all busses) 
+  Wire.beginTransmission(0x70);
+  Wire.write(0);
+  Wire.endTransmission();
+
+  // run scan on MUX 0x71
+  for(int i = 0; i < 8; i++) {
+    byte busNumber = 1;
+
+    busNumber = busNumber << i;
+
+    Serial.print(F("MUX 0x71 Bus #"));
+    Serial.print(i);
+    Serial.print(F(" Control register value:"));
+    Serial.println(busNumber);
+
+    // write MUX control register 
+    Wire.beginTransmission(0x71);
+    Wire.write(busNumber);
+    Wire.endTransmission();
+
+    scanI2C();
+  }
+
+}
+
+void scanI2C()
+{
+  byte error, address;
+  int nDevices;
+
+  Serial.println("Scanning...");
+
+  nDevices = 0;
+  for(address = 1; address < 127; address++ ) 
+  {
+    // The i2c_scanner uses the return value of
+    // the Write.endTransmisstion to see if
+    // a device did acknowledge to the address.
+    Wire.beginTransmission(address);
+    error = Wire.endTransmission();
+
+    if (error == 0)
+    {
+      Serial.print("I2C device found at address 0x");
+      if (address<16) 
+        Serial.print("0");
+      Serial.print(address,HEX);
+      Serial.println("  !");
+
+      nDevices++;
+    }
+    else if (error==4) 
+    {
+      Serial.print("Unknow error at address 0x");
+      if (address<16) 
+        Serial.print("0");
+      Serial.println(address,HEX);
+    }    
+  }
+  if (nDevices == 0)
+    Serial.println("No I2C devices found\n");
+  else
+    Serial.println("done\n");
+
+  delay(5000);           // wait 5 seconds for next scan
+}
 
