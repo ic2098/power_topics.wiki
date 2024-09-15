@@ -3,6 +3,8 @@ https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841681/Zynq+UltraScale+M
 
 https://github.com/sparkfunX/Qwiic_Mux_Shield_for_Arduino/blob/master/Firmware/Example1-BasicReadings/Mux_Control.ino
 
+https://ozanagma.medium.com/controlling-power-of-zc702-with-pmbus-26a0f73218dd
+
 
 https://github.com/AILearnerLi/Ultra96-V2-PMIC-Programming-Update-Procedure
 https://github.com/sparkfunX/Qwiic_Mux_Shield_for_Arduino/tree/master/Hardware
