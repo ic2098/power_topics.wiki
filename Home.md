@@ -146,3 +146,12 @@ void scanI2C()
   delay(5000);           // wait 5 seconds for next scan
 }`
 
+![image](https://github.com/user-attachments/assets/58206a70-9234-4d60-89f8-7e3eb7747a1b)
+![image](https://github.com/user-attachments/assets/b536da6e-a468-4fbb-bb7d-bc3c2ac79642)
+![image](https://github.com/user-attachments/assets/b54bffa6-5f79-4e81-90e7-5759f07b3bfc)
+
+
+![image](https://github.com/user-attachments/assets/be53a6ab-4f18-42db-8fb5-e954c7994412)
+![image](https://github.com/user-attachments/assets/4b0f82b0-7829-40dd-bbac-cc5f79c70cee)
+
+
