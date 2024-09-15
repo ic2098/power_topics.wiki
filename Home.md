@@ -1,8 +1,16 @@
 Welcome to the power_topics wiki!
 https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841681/Zynq+UltraScale+MPSoC+Power+Advantage+Tool+part+1+-+Introduction+to+the+Power+Advantage+Tool
 
+https://github.com/sparkfunX/Qwiic_Mux_Shield_for_Arduino/blob/master/Firmware/Example1-BasicReadings/Mux_Control.ino
+
+https://www.intel.com/content/www/us/en/docs/programmable/757318/current/example-how-to-obtain-the-voltage-output.html
+
 https://github.com/AILearnerLi/Ultra96-V2-PMIC-Programming-Update-Procedure
 https://github.com/sparkfunX/Qwiic_Mux_Shield_for_Arduino/tree/master/Hardware
+
+
+![image](https://github.com/user-attachments/assets/49f85907-d759-48f7-b280-ac14a8663a0f)
+
 
 I'm using the Nucleo32L031 board connected to a Adafruit TCA9548A 1:8 multiplexer board. I have the board setup properly, Vcc = 3.3, GND, SCA and SCL pins double checked. I have a Sparkfun TMP102 temp sensor board connected to the TCA9548A's port0.
 
